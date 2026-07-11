@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="container">
+    <h2>Welcome to Your Password Vault</h2>
+    <a href="{{ url_for('generate') }}" class="btn">Generate Password</a>
+    <a href="{{ url_for('vault') }}" class="btn">Access Vault</a>
+    <a href="{{ url_for('logout') }}" class="btn logout">Logout</a>
+</div>
+</body>
+</html>

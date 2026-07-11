@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Password Generator</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="container">
+    <h2>🔒 Password Generator</h2>
+    <form method="POST">
+        <label>Password Length:</label>
+        <input type="number" name="length" min="4" max="32" required>
+
+        <label><input type="checkbox" name="digits"> Include Digits</label><br>
+        <label><input type="checkbox" name="special"> Include Symbols</label><br>
+        <label><input type="checkbox" name="tamil"> Include Tamil Characters</label><br>
+        <label><input type="checkbox" name="hindi"> Include Hindi Characters</label><br>
+
+        <button type="submit">Generate</button>
+    </form>
+
+    {% if password %}
+        <div class="result">
+            <h3>Your Password:</h3>
+            <p>{{ password }}</p>
+        </div>
+    {% endif %}
+</div>
+</body>
+</html>

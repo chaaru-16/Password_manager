@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Password Vault</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script>
+        // Function to copy the hidden password value
+        function copyPassword(id) {
+            const hiddenInput = document.getElementById('hidden-' + id);
+            navigator.clipboard.writeText(hiddenInput.value)
+                .then(() => alert("Password copied to clipboard!"))
+                .catch(err => alert("Failed to copy password."));
+        }
+    </script>
+</head>
+<body>
+<div class="container">
+    <h2>🔐 Your Stored Passwords</h2>
+
+    <!-- Add new password form -->
+    <form method="POST">
+        <input type="text" name="site" placeholder="Website Name" required>
+        <input type="text" name="username" placeholder="Username" required>
+        <input type="text" name="password" placeholder="Password" required>
+        <button type="submit" class="button-blue">Save</button>
+    </form>
+
+    <!-- Password table -->
+    <table style="width:100%; border-collapse:collapse; margin-top:20px;">
+        <tr>
+            <th style="text-align:left;">Website</th>
+            <th style="text-align:left;">Username</th>
+            <th style="text-align:left;">Password</th>
+            <th>Action</th>
+        </tr>
+
+        {% for id, site, username, password in passwords %}
+        <tr style="border-top:1px solid #ccc;">
+            <td>{{ site }}</td>
+            <td>{{ username }}</td>
+            <td>
+                <input type="password" value="{{ password }}" readonly style="border:none; background:none; color:black;">
+                <input type="hidden" id="hidden-{{ loop.index }}" value="{{ password }}">
+            </td>
+            <td>
+                <button type="button" class="button-yellow" onclick="copyPassword('{{ loop.index }}')">Copy</button>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <a href="{{ url_for('dashboard') }}" class="button-blue" style="margin-top:20px; display:inline-block;">Back</a>
+</div>
+</body>
+</html>
